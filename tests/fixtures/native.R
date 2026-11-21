@@ -1,0 +1,12 @@
+suppressPackageStartupMessages(library(SeuratObject))
+suppressPackageStartupMessages(library(Matrix))
+m <- Matrix(matrix(c(0, 1, 4, 3, 0, 2, 1, 5, 0), nrow = 3), sparse = TRUE)
+dimnames(m) <- list(c("gene-1", "gene-2", "gene-3"), c("cell-1", "cell-2", "cell-3"))
+obj <- CreateSeuratObject(counts = m)
+LayerData(obj, layer = "data") <- log1p(m)
+obj$type <- factor(c("T", "B", NA), levels = c("T", "B", "Mono"))
+obj[["RNA"]][["symbol"]] <- setNames(c("A", "B", "C"), rownames(obj))
+e <- matrix(c(1, 2, 3, 0, 4, 5), nrow = 3,
+            dimnames = list(colnames(obj), c("PC_1", "PC_2")))
+obj[["pca"]] <- CreateDimReducObject(embeddings = e, key = "PC_", assay = "RNA")
+saveRDS(obj, commandArgs(trailingOnly = TRUE)[[1]])

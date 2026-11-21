@@ -1,0 +1,11 @@
+name: sc-data-bridge-r
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5
+  - r-seuratobject>=5,<6
+  - r-seurat>=5,<6
+  - r-jsonlite
+  - bioconductor-anndatar=1.2.3
+  - bioconductor-rhdf5

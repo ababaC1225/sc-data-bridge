@@ -1,0 +1,9 @@
+# Versions exercised locally with Python 3.13 on Linux.
+anndata==0.13.4
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+h5py==3.16.0
+streamlit==1.67.0
+pytest==9.2.0
+ruff==0.17.5

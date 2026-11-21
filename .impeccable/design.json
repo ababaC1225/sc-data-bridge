@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T07:25:24.007766+00:00",
+  "title": "Design System: SC Data Bridge",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Scientific headline",
+        "purpose": "Bundled Chinese display face for the hero."
+      },
+      "body": {
+        "displayName": "Readable task text",
+        "purpose": "Native forms and explanatory copy at the doubled text scale."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-color-transition",
+        "value": "160ms ease-out",
+        "purpose": "Background and border color changes; disabled by reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop-viewport",
+        "value": "1550px"
+      },
+      {
+        "name": "stacked-main-container",
+        "value": "1050px"
+      },
+      {
+        "name": "phone-viewport",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The principal native task action, including disabled state.",
+      "html": "<button class=\"ds-primary\">检查文件</button>",
+      "css": ".ds-primary{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:24px;font-weight:500;line-height:1.4;min-height:60px;padding:12px 20px;border-radius:4px;transition:background-color 160ms ease-out,border-color 160ms ease-out;background:var(--bridge-accent,#b34532);border:1px solid var(--bridge-accent,#b34532);color:white}.ds-primary:hover:not(:disabled){background:#953724;border-color:#953724}.ds-primary:disabled{background:#e3d5cb;border-color:#d4c5b9;color:#807266}.ds-primary:focus-visible{outline:3px solid var(--bridge-accent,#b34532);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary actions and report downloads.",
+      "html": "<button class=\"ds-secondary\">下载报告</button>",
+      "css": ".ds-secondary{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:24px;font-weight:500;line-height:1.4;min-height:60px;padding:12px 20px;border-radius:4px;transition:background-color 160ms ease-out,border-color 160ms ease-out;background:#fffefa;border:1px solid #acae9e;color:#32372b}.ds-secondary:hover:not(:disabled){background:#e6e8dc;border-color:#59654a;color:var(--bridge-ink,#252620)}.ds-secondary:focus-visible{outline:3px solid var(--bridge-accent,#b34532);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Readable native text entry for paths and conversion settings.",
+      "html": "<input class=\"ds-input\" aria-label=\"输入文件路径\" placeholder=\"输入文件路径\" />",
+      "css": ".ds-input{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:24px;min-height:56px;padding:10px 16px;background:#fffefa;color:var(--bridge-ink,#252620);border:1px solid #bfc0b2;border-radius:4px;caret-color:var(--bridge-accent,#b34532)}.ds-input::placeholder{color:#737367;opacity:1}.ds-input:focus-visible{outline:3px solid var(--bridge-accent,#b34532);outline-offset:4px;}"
+    },
+    {
+      "name": "Selected navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Numbered sidebar destination with the active olive state.",
+      "html": "<a class=\"ds-nav\" href=\"#import\" aria-current=\"location\"><span>01</span> 数据转换</a>",
+      "css": ".ds-nav{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;display:flex;gap:14px;align-items:center;padding:16px 12px;background:#555e47;color:white;font-size:26px;font-weight:600;text-decoration:none;border-radius:4px}.ds-nav span{font-size:22px;color:#eceee5;font-variant-numeric:tabular-nums}.ds-nav:hover{background:#434d37;color:white}.ds-nav:focus-visible{outline:3px solid var(--bridge-accent,#b34532);outline-offset:4px;}"
+    },
+    {
+      "name": "Guidance panel",
+      "kind": "card",
+      "refersTo": "guide",
+      "description": "A flat warm surface for format and preservation guidance.",
+      "html": "<aside class=\"ds-guide\"><h2>格式与核验</h2><p>明确映射，逐项核验。</p></aside>",
+      "css": ".ds-guide{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;background:var(--bridge-wash,#eee6db);padding:30px 32px;border-radius:4px;color:var(--bridge-ink,#252620)}.ds-guide h2{font-size:32px;line-height:1.4;font-weight:600;letter-spacing:-.02em;margin:0}.ds-guide p{font-size:24px;line-height:1.6}@media(max-width:1550px){.ds-guide{padding:26px 24px}}@media(max-width:700px){.ds-guide{padding:24px 20px}}"
+    },
+    {
+      "name": "Inspected file badge",
+      "kind": "chip",
+      "refersTo": "file-badge",
+      "description": "An informational file row with filename and file size.",
+      "html": "<div class=\"ds-file\"><span class=\"ds-dot\"></span><strong>example.h5ad</strong><span>12.0 MB</span></div>",
+      "css": ".ds-file{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;display:flex;align-items:center;gap:14px;padding:16px;background:#e9eedf;font-size:24px;color:#4e6341;border-radius:4px}.ds-dot{width:8px;height:8px;background:#65774e;border-radius:50%;flex-shrink:0}.ds-file strong{font-weight:500;overflow-wrap:anywhere;min-width:0}.ds-file>span:last-child{margin-left:auto;white-space:nowrap;font-size:22px}@media(max-width:700px){.ds-file{flex-wrap:wrap}.ds-file>span:last-child{margin-left:22px}}"
+    },
+    {
+      "name": "Workflow progress",
+      "kind": "custom",
+      "description": "Current and completed stages use both text and color.",
+      "html": "<div class=\"ds-workflow\"><div class=\"ds-complete\"><span>✓</span><strong>选择数据</strong></div><div class=\"ds-active\"><span>02</span><strong>确认映射</strong></div><div><span>03</span><strong>转换核验</strong></div><div><span>04</span><strong>查看报告</strong></div></div>",
+      "css": ".ds-workflow{font-family:\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--bridge-line,#d4d4c8);border-bottom:1px solid var(--bridge-line,#d4d4c8);padding:22px 0;color:#68685c}.ds-workflow>div{display:flex;align-items:center;gap:12px}.ds-workflow span{font-size:20px;font-variant-numeric:tabular-nums}.ds-workflow strong{font-size:22px;font-weight:500}.ds-workflow .ds-active{color:var(--bridge-accent,#b34532)}.ds-active strong{font-weight:700}.ds-workflow .ds-complete{color:#4f6544}@media(max-width:700px){.ds-workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.ds-workflow>div{gap:10px}}"
+    }
+  ],
+  "narrative": {
+    "overview": "The implemented workspace uses a scientific print vocabulary: a warm paper surface, an expressive Chinese serif headline, restrained vermilion emphasis, and olive navigation. This document records the current code-led design; its descriptive names are documentation, not a claim of a separately approved palette or metaphor.\n\nLarge, readable type and native Streamlit task controls support inspection, explicit mapping, conversion, and verification. The header illustration is an abstract structural diagram, not a plot of a user's data.",
+    "keyCharacteristics": [
+      "Large text that preserves the user's requested doubling of the previous small typography.",
+      "Flat paper surfaces, fine dividing rules, and gently rounded controls.",
+      "A distinctive display headline alongside practical sans-serif form text."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Scale Rule",
+        "body": "Preserve at least twice the old sizes: body and buttons (12 → 24px), captions (11 → 22px), navigation (13 → 26px), section titles (16 → 32px), and the headline (44 → 88px desktop; 34 → 68px phone). The smaller supporting labels in the current system range from 18–22px; they are not substitutes for body text.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the documented doubled text sizes across desktop and phone layouts.",
+      "**Do** keep native task controls, visible keyboard focus, and reduced-motion support.",
+      "**Do** use dividers and restrained surface tones to group scientific information."
+    ],
+    "donts": [
+      "**Don't** shrink the framework font root to repair toolbar spacing; adjust the chrome dimensions.",
+      "**Don't** present the abstract header illustration as measured research data.",
+      "**Don't** introduce font-service dependencies for the bundled display face."
+    ]
+  }
+}
