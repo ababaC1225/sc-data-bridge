@@ -1,5 +1,6 @@
 """Presentation helpers for the local workspace; no conversion logic lives here."""
 import base64
+import inspect
 from html import escape
 from pathlib import Path
 
@@ -70,24 +71,28 @@ def file_badge(name: str, size: int):
 
 
 def masthead():
-    matrix = "".join(
-        f'<rect x="{24 + col * 19}" y="{48 + row * 19}" width="11" height="11" '
-        f'fill="{["#bd4935", "#ddd8cf", "#938b80"][(col * 3 + row * 5) % 7 % 3]}"/>'
-        for row in range(7) for col in range(7)
+    # Abstract format translation; this is not measured research data.
+    cells = "".join(
+        f'<rect class="matrix-cell" style="--cell-delay:{(col * .12 + row * .08 + (1.3 if x == 348 else 0)):.2f}s" x="{x + col * 15}" y="{79 + row * 15}" width="9" height="9" rx="1" '
+        f'fill="{["#f6f5f0", "#d4d4c8", "#b34532"][(col + row * 3) % 5 % 3]}" '
+        f'opacity="{0.35 if (col + row) % 4 == 0 else 0.9}"/>'
+        for x in (42, 348) for row in range(8) for col in range(8)
     )
-    points = [(314, 94), (327, 72), (334, 103), (344, 86), (355, 112), (367, 96),
-              (327, 121), (310, 113), (348, 132), (373, 121), (390, 150), (403, 136),
-              (413, 156), (395, 172), (420, 181), (375, 167), (445, 84), (457, 64),
-              (470, 93), (450, 109), (480, 77), (466, 121), (484, 110), (429, 101)]
-    scatter = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#bd4935"/>' for x, y in points)
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 235">'
-           '<g fill="none" stroke="#d2cdc3"><path d="M20 205h135M300 205h192"/>'
-           '<path d="M290 35v170"/></g>' + matrix + scatter +
-           '<g fill="none" stroke="#282820" stroke-width="2">'
-           '<path d="M177 106h84m-12-10 12 10-12 10M261 136h-84m12-10-12 10 12 10"/>'
-           '</g></svg>')
+    threads = "".join(
+        f'<path class="bridge-thread" style="--flow-delay:{row * -.3}s" d="M162 {83 + row * 15} C230 {83 + row * 15}, '
+        f'270 {188 - row * 15}, 340 {188 - row * 15}"/>'
+        for row in range(8)
+    )
+    svg = ('<svg class="bridge-art" role="img" aria-label="Seurat 与 AnnData 的抽象结构映射示意，非真实数据" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 500 176">'
+           '<g fill="none" stroke="#f6f5f0" opacity=".12">'
+           '<path d="M24 57h452M24 215h452M24 57v158M476 57v158"/>'
+           '</g>' + cells + '<g fill="none" stroke="#d4d4c8" '
+           'stroke-width="1.3" opacity=".4">' + threads + '</g>'
+           '<g class="flow-particles" fill="none" stroke="#f6f5f0" stroke-width="3">'
+           + threads + '</g>'
+           '</svg>')
     graphic = base64.b64encode(svg.encode()).decode()
-    st.markdown(
+    body = (
         '<div class="workspace-top"><span>SC Data Bridge / 数据转换</span>'
         '<span class="local-pill">本机处理</span></div>'
         '<header class="hero"><div class="hero-copy">'
@@ -96,7 +101,14 @@ def masthead():
         '<figure class="bridge-visual">'
         '<div class="figure-labels"><strong>Seurat <span>.rds</span></strong>'
         '<strong>AnnData <span>.h5ad</span></strong></div>'
-        f'<img src="data:image/svg+xml;base64,{graphic}" alt="表达矩阵与坐标点阵的抽象转换示意"/>'
+        f'<img class="bridge-art" src="data:image/svg+xml;base64,{graphic}" alt="结构转换示意，非真实数据"/>'
         '<figcaption>两种格式，同一份研究。<span>结构转换示意</span></figcaption>'
-        '</figure></header>', unsafe_allow_html=True,
+        '<button class="motion-toggle" type="button" aria-pressed="false" hidden>暂停动画</button>'
+        '</figure></header>'
     )
+    # Older Streamlit versions retain the static graphic without requiring JavaScript.
+    if 'unsafe_allow_javascript' in inspect.signature(st.html).parameters:
+        script = (Path(__file__).parent / 'assets' / 'workspace-motion.js').read_text()
+        st.html(body + '<script>' + script + '</script>', unsafe_allow_javascript=True)
+    else:
+        st.html(body)

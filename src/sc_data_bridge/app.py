@@ -49,9 +49,9 @@ with st.sidebar:
     health = st.session_state.get("backend_health")
     if health:
         if health["conversion_ready"]:
-            st.success("转换环境已就绪", icon="✓")
+            st.success("转换环境已就绪")
         else:
-            st.warning("转换依赖待安装", icon="⚠")
+            st.warning("转换依赖待安装")
         with st.expander("查看环境详情"):
             st.json(health)
     else:

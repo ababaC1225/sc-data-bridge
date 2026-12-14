@@ -111,7 +111,7 @@ Large, readable type and native Streamlit task controls support inspection, expl
 
 The primary vermilion marks the headline emphasis, primary actions, current workflow stage, and visible focus. Its deeper hover variant preserves the action hierarchy. Olive identifies selected navigation and supports completion indicators.
 
-Paper is the main canvas; ink and muted text establish reading hierarchy. The warmer wash groups guidance, the pale sidebar separates navigation, and field surfaces distinguish editable controls. Fine neutral rules divide sections without enclosing every region in a card. Color values in the frontmatter are normative.
+Paper is the main canvas; ink and muted text establish reading hierarchy. An olive figure with light labels anchors the header; a pale, fully bordered import surface separates the primary task. The warmer wash groups guidance, the pale sidebar separates navigation, and field surfaces distinguish editable controls. Fine neutral rules divide sections without enclosing every region in a card. Color values in the frontmatter are normative.
 
 ## Typography
 
@@ -123,15 +123,15 @@ Streamlit's theme base font size is 32px, supporting enlarged framework text and
 
 ## Layout
 
-The main container has a maximum width of 1800px and desktop padding of 64px 56px 40px. The expanded sidebar is 340px wide. Framework header height and minimum height are both 56px; sidebar header minimum height is also 56px.
+The main container has a maximum width of 1800px and desktop padding of 64px 56px 40px. The expanded sidebar is 300px wide. Framework header height and minimum height are both 56px; sidebar header minimum height is also 56px.
 
-At viewport widths of 1550px or less, main horizontal padding becomes 36px. At a main-content container width of 1050px or less, the hero becomes one column, the illustrative figure is hidden, and import and guidance columns stack. This is a container breakpoint, so an open sidebar affects it.
+At viewport widths of 1550px or less, main horizontal padding becomes 36px. At a main-content container width of 1100px or less, import and guidance columns stack. At 780px or less, the hero becomes one column; its illustration remains visible. This is a container breakpoint, so an open sidebar affects it.
 
 At viewport widths of 700px or less, main horizontal padding becomes 22px, the headline uses its phone size, and the four-stage workflow becomes two columns. Sidebar width is capped by the viewport minus 36px. File badges wrap; form and body text retain their full sizes.
 
 ## Elevation & Depth
 
-Custom workspace surfaces use no decorative shadows. Background tones, thin borders, whitespace, and top rules establish grouping. Native Streamlit overlays retain framework behavior. Buttons transition background and border color over 160ms with ease-out timing; reduced-motion preferences disable transitions and smooth scrolling.
+Custom workspace surfaces use no decorative shadows. The abstract matrix-to-matrix mapping figure uses a single 700ms clipped reveal; reduced-motion preferences disable it. Background tones, thin borders, whitespace, and top rules establish grouping. Native Streamlit overlays retain framework behavior. Buttons transition background and border color over 160ms with ease-out timing; reduced-motion preferences disable transitions and smooth scrolling.
 
 ## Shapes
 
@@ -143,7 +143,7 @@ Buttons, fields, expanders, alerts, navigation selections, guidance, upload zone
 - **Fields:** native input, textarea, selection, radio, and checkbox behavior. Text fields are at least 56px tall; selects at least 58px. Pale surfaces and fine olive-gray borders distinguish fields.
 - **Focus:** links, buttons, inputs, and expander summaries receive a visible 3px vermilion outline with a 4px offset.
 - **Navigation:** numbered sidebar links use a solid olive selection, white text, and a darker selected hover. Unavailable destinations remain visibly subdued.
-- **Workflow:** a ruled four-step strip distinguishes the current stage in vermilion and completed stages in olive, with a check mark as well as color.
+- **Workflow:** a ruled four-step strip distinguishes the current stage in vermilion and completed stages in olive, with numbered circular markers, a filled current marker, and a check mark as well as color.
 - **Guidance:** a warm flat panel groups the format route and preservation information. Desktop padding reduces at the two viewport breakpoints.
 - **File badge:** a pale green row combines a status dot, wrapping filename, and readable size. It is informational, not an action.
 - **Tables and metrics:** readable dataframe rows support inspection; metrics use large tabular values and a top rule rather than raised cards.
@@ -156,3 +156,21 @@ Buttons, fields, expanders, alerts, navigation selections, guidance, upload zone
 - **Don't** shrink the framework font root to repair toolbar spacing; adjust the chrome dimensions.
 - **Don't** present the abstract header illustration as measured research data.
 - **Don't** introduce font-service dependencies for the bundled display face.
+
+
+## Interactive motion and color (December 2026)
+
+The mapping illustration is the focal animation: eight light dashes travel along the mapping
+curves on a 2.8-second cycle, while matrix cells illuminate on staggered 3.6-second cycles.
+It is an abstract demonstration, never an indication of conversion progress. A visible
+pause/play button controls the loop. IntersectionObserver and document visibility pause it
+when offscreen or in a hidden tab. Reduced motion produces a static matrix and hides particles.
+Older Streamlit builds without JavaScript-enabled st.html retain the static illustration.
+
+The figure uses olive-hover #434d37 and transitions to warm clay #753d30 on hover; its light
+labels remain legible. Matrix highlights use #d78b66 as decoration only. The title responds
+with olive emphasis. Active and complete steps use warm and green fills respectively.
+Import focus uses a full vermilion border and a soft offset shadow. Primary-button hover
+switches to dark olive, while guide and metric hover switch from green wash to warm wash.
+Controls remain stationary; only decorative child icons move. Feedback transitions last
+180–280ms; the larger illustration color change lasts 450ms. No new animation dependency.

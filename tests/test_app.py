@@ -1,6 +1,25 @@
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
+
+
+@pytest.mark.parametrize("ready", [True, False])
+def test_dependency_check_keeps_home_usable(source, monkeypatch, ready):
+    from sc_data_bridge import __file__ as package_path
+    from sc_data_bridge import service
+
+    monkeypatch.setattr(service, "doctor", lambda: {"conversion_ready": ready})
+    app = AppTest.from_file(str(Path(package_path).with_name("app.py"))).run()
+    next(b for b in app.button if b.label == "检查转换依赖").click().run()
+    assert not app.exception
+    messages = app.success if ready else app.warning
+    expected = "转换环境已就绪" if ready else "转换依赖待安装"
+    assert any(item.value == expected for item in messages)
+    app.text_input[0].set_value(str(source)).run()
+    next(b for b in app.button if b.label == "检查文件").click().run()
+    assert not app.exception
+    assert len(app.metric) == 4
 
 
 def test_local_ui_inspection(source):

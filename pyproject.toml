@@ -22,7 +22,7 @@ sc-bridge = "sc_data_bridge.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-sc_data_bridge = ["r/*.R", "assets/*.css", "assets/*.ttf", "assets/*LICENSE.txt"]
+sc_data_bridge = ["r/*.R", "assets/*.css", "assets/*.js", "assets/*.ttf", "assets/*LICENSE.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
